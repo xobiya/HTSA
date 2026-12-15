@@ -1,0 +1,8 @@
+Milestone,Week,Due Date,Status,Owner,Deliverable,Evidence/Link,Progress %
+Project Proposal,Week 1,2026-11-25,Done,Semira Bahru,Formal proposal document,Doc/big_data_analytics_group_6_project_proposal (2).pdf,100
+Data Engineering Pipeline,Week 2,2026-12-02,Done,Feleke Eshetu,Functional ETL/ELT pipeline code + documentation,reports/week2_pipeline_report.md,100
+Exploratory BI Report + Dashboard,Week 3,2026-12-09,Not started,Roza Nega,Dashboard v1 + EDA/draft report,,0
+Machine Learning Model (Phase 1),Week 4,2026-12-16,Not started,Tewodros Belay,Initial ML models + feature engineering,,0
+ML Model (Phase 2) + Report Draft,Week 5,2026-12-23,Not started,Tewodros Belay,Final ML pipeline + evaluation + report draft,,0
+Final Report Presentation & Demo,Week 6,2026-12-30,Not started,Semira Bahru,Final report + slides + live demo,,0
+Full Source Code Repository,Week 1-6,2027-01-01,In progress,Bemnet Kassa,Complete version-controlled repository,C:\HTSA,60

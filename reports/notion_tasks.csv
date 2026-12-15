@@ -1,0 +1,31 @@
+Task,Week,Milestone,Assigned To,Reviewer,Due Date,Status,Priority,Effort,Deliverable/Link
+Collect and organize raw Airbnb datasets,Week 1,Project Proposal,Temesgen Godebo,Bemnet Kassa,2026-11-20,Done,High,M,Doc/
+Write proposal problem and objectives,Week 1,Project Proposal,Feleke Eshetu,Semira Bahru,2026-11-22,Done,High,M,Proposal PDF
+Write proposal architecture and plan,Week 1,Project Proposal,Bemnet Kassa,Feleke Eshetu,2026-11-23,Done,High,M,Proposal PDF
+Finalize and submit proposal,Week 1,Project Proposal,Semira Bahru,All,2026-11-25,Done,High,S,Proposal PDF
+Verify Python/Java/Spark environment,Week 2,Data Engineering Pipeline,Bemnet Kassa,Tewodros Belay,2026-11-28,Done,High,S,README.md
+Implement raw ingestion loader,Week 2,Data Engineering Pipeline,Feleke Eshetu,Bemnet Kassa,2026-11-29,Done,High,M,src/pipeline.py
+Implement cleaning rules,Week 2,Data Engineering Pipeline,Temesgen Godebo,Feleke Eshetu,2026-11-30,Done,High,L,src/cleaning.py
+Implement reviews-listings merge and summaries,Week 2,Data Engineering Pipeline,Roza Nega,Temesgen Godebo,2026-12-01,Done,High,M,src/transformation.py
+Add quality checks and pipeline report,Week 2,Data Engineering Pipeline,Tewodros Belay,Bemnet Kassa,2026-12-01,Done,High,M,src/quality_checks.py
+Run full London+NY pipeline and document,Week 2,Data Engineering Pipeline,Semira Bahru,All,2026-12-02,Done,High,M,reports/week2_pipeline_report.md
+Create curated features for dashboard,Week 3,Exploratory BI Report + Dashboard,Feleke Eshetu,Temesgen Godebo,2026-12-04,Todo,High,M,data/processed/
+EDA on price and availability proxy,Week 3,Exploratory BI Report + Dashboard,Temesgen Godebo,Roza Nega,2026-12-05,Todo,High,M,notebooks/
+Build dashboard page 1-2 (overview/pricing),Week 3,Exploratory BI Report + Dashboard,Roza Nega,Semira Bahru,2026-12-07,Todo,High,L,Dashboard
+Build dashboard page 3 (sentiment/reviews),Week 3,Exploratory BI Report + Dashboard,Roza Nega,Tewodros Belay,2026-12-08,Todo,High,M,Dashboard
+Validate KPIs and null/quality issues,Week 3,Exploratory BI Report + Dashboard,Tewodros Belay,Bemnet Kassa,2026-12-08,Todo,Medium,M,reports/
+Write Week 3 BI draft report,Week 3,Exploratory BI Report + Dashboard,Semira Bahru,Roza Nega,2026-12-09,Todo,High,M,Report draft
+Prepare ML features and train/test split,Week 4,Machine Learning Model (Phase 1),Feleke Eshetu,Tewodros Belay,2026-12-11,Todo,High,M,notebooks/
+Build sentiment baseline labels/model,Week 4,Machine Learning Model (Phase 1),Temesgen Godebo,Roza Nega,2026-12-13,Todo,High,L,ML code
+Train improved sentiment classifier,Week 4,Machine Learning Model (Phase 1),Roza Nega,Tewodros Belay,2026-12-15,Todo,High,L,ML code
+Train baseline + improved price model,Week 4,Machine Learning Model (Phase 1),Bemnet Kassa,Feleke Eshetu,2026-12-15,Todo,High,L,ML code
+Evaluate models and compare metrics,Week 4,Machine Learning Model (Phase 1),Tewodros Belay,Semira Bahru,2026-12-16,Todo,High,M,Metrics report
+Tune sentiment model and analyze errors,Week 5,ML Model (Phase 2) + Report Draft,Roza Nega,Tewodros Belay,2026-12-19,Todo,High,M,ML code
+Tune price model and check leakage,Week 5,ML Model (Phase 2) + Report Draft,Bemnet Kassa,Tewodros Belay,2026-12-20,Todo,High,M,ML code
+Finalize ML comparison and recommendations,Week 5,ML Model (Phase 2) + Report Draft,Temesgen Godebo,Semira Bahru,2026-12-22,Todo,Medium,M,Report section
+Write full draft report,Week 5,ML Model (Phase 2) + Report Draft,Semira Bahru,All,2026-12-23,Todo,High,L,Draft report
+Finalize report,Week 6,Final Report Presentation & Demo,Semira Bahru,Roza Nega,2026-12-27,Todo,High,M,Final report
+Finalize dashboard/demo,Week 6,Final Report Presentation & Demo,Roza Nega,Feleke Eshetu,2026-12-28,Todo,High,M,Dashboard
+Finalize repo and README,Week 6,Final Report Presentation & Demo,Bemnet Kassa,Tewodros Belay,2026-12-28,Todo,High,M,Repo
+Build presentation slides,Week 6,Final Report Presentation & Demo,Feleke Eshetu,Semira Bahru,2026-12-29,Todo,High,M,Slides
+End-to-end demo rehearsal and submission,Week 6,Final Report Presentation & Demo,All,Semira Bahru,2026-12-30,Todo,High,M,Submission

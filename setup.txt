@@ -1,0 +1,530 @@
+I'll provide the complete guide directly here in Markdown so you can copy it into a .md file. It includes the commands, explanations, verification steps, and troubleshooting for your Group F project.
+Group F – Hospitality & Tourism Sentiment Analysis
+Windows 11 Setup Guide: Python, Java 17 and PySpark
+Project directory: C:\HTSA
+Python version: 3.10.0
+Java version: OpenJDK 17 (Eclipse Temurin)
+Processing framework: Apache Spark / PySpark
+Operating system: Windows 11
+Execution mode: Local Spark
+
+1. Introduction
+This guide explains how to prepare a Windows computer for the Group F Big Data Analytics project: Hospitality & Tourism Sentiment Analysis.
+
+We will use Python and Apache Spark to process Airbnb datasets, clean data, perform transformations, and prepare datasets for sentiment analysis and business intelligence.
+1.1 Tools and their purposes
+Tool	Purpose
+Python 3.10	Runs Python scripts
+Java JDK 17	Provides the Java runtime required by Spark
+Apache Spark	Distributed data-processing framework
+PySpark	Allows us to use Spark with Python
+PowerShell	Runs Windows commands
+VS Code	Code editor (optional)
+Python venv	Isolates project dependencies
+
+Important: We will initially use Spark in local mode. You do not need to install Hadoop or configure a multi-computer cluster for the initial ETL pipeline.
+
+2. Current Computer Configuration
+These configurations have already been checked.
+Component	Current status
+Windows 11	Available
+Python 3.10.0	Installed
+Java 17.0.21.1	Installed
+Java 17 PATH	Verified first
+JAVA_HOME	Updated
+PySpark	Installation in progress
+
+Java 17 installation location
+C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot
+
+
+Python version
+Python 3.10.0
+
+
+JAVA_HOME
+C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot
+
+
+Java 8 may still be installed on your computer. You do not need to uninstall it now. We only need to make sure that Java 17 is used by Spark.
+
+3. Verify Python and Java
+Open PowerShell and execute the following commands.
+3.1 Verify Python
+python --version
+
+
+Expected result:
+Python 3.10.0
+
+
+3.2 Verify Java
+java -version
+
+
+Expected result should begin with:
+openjdk version "17"
+
+
+3.3 Verify JAVA_HOME
+echo $env:JAVA_HOME
+
+
+Expected result:
+C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot
+
+
+3.4 Check Java executable location
+where.exe java
+
+
+Expected first result:
+C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot\bin\java.exe
+
+
+If these commands return the expected results, your Python and Java configuration is ready.
+
+4. Create the Project Directory
+We will keep all project files inside:
+C:\HTSA
+
+
+Open PowerShell and execute:
+cd C:\HTSA
+
+
+If the directory does not exist, create it:
+New-Item -ItemType Directory -Path C:\HTSA -Force
+
+
+Then navigate into it:
+cd C:\HTSA
+
+
+Verify your current location:
+Get-Location
+
+
+Expected output:
+Path
+----
+C:\HTSA
+
+
+
+5. Create a Python Virtual Environment
+5.1 What is a virtual environment?
+A Python virtual environment is an isolated environment for installing project-specific Python packages.
+
+For example, you might install different versions of a package for two different projects. A virtual environment prevents those packages from interfering with one another.
+
+For our project, we will create an environment named .venv.
+5.2 Create the environment
+Run:
+py -3.10 -m venv .venv
+
+
+Explanation:
+Command	Meaning
+py	Python launcher
+'-3.10	Selects Python 3.10
+'-m venv	Runs the virtual environment module
+.venv	Environment directory name
+
+5.3 Activate the environment
+Run:
+.\.venv\Scripts\Activate.ps1
+
+
+After successful activation, your terminal should look like this:
+(.venv) PS C:\HTSA>
+
+
+The (.venv) prefix means that the environment is active.
+5.4 If PowerShell blocks activation
+If you receive an execution-policy error, run:
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+
+
+If prompted, type:
+Y
+
+
+Then activate the environment again:
+.\.venv\Scripts\Activate.ps1
+
+
+5.5 Verify Python inside the environment
+Run:
+python --version
+
+
+Then:
+python -c "import sys; print(sys.executable)"
+
+
+The Python executable should be inside:
+C:\HTSA\.venv\
+
+
+
+6. Upgrade pip
+pip is Python's package manager. We use it to install libraries such as PySpark and pandas.
+
+Make sure your virtual environment is active.
+
+Run:
+python -m pip install --upgrade pip
+
+
+Wait until the upgrade finishes.
+
+Verify pip:
+python -m pip --version
+
+
+
+7. Install PySpark
+7.1 What is PySpark?
+PySpark is the Python interface to Apache Spark.
+
+It allows us to process large datasets using Spark's DataFrame API, SQL operations, transformations, and aggregations.
+
+We will use it for:
+- Reading Airbnb CSV files.
+- Cleaning listings and reviews.
+- Transforming calendar data.
+- Joining datasets.
+- Removing duplicates.
+- Saving cleaned datasets in Parquet format.
+7.2 Install PySpark
+Run:
+python -m pip install pyspark
+
+
+Installation may take several minutes.
+7.3 Verify the installation
+Run:
+python -c "import pyspark; print(pyspark.__version__)"
+
+
+If you see a version number, PySpark is installed and importable.
+7.4 Verify Java configuration from Python
+Run:
+python -c "import os; print(os.environ.get('JAVA_HOME'))"
+
+
+Expected:
+C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot
+
+
+
+8. Test Apache Spark
+Now we need to verify that Spark can start and communicate with Java.
+8.1 Create a test Python file
+Inside C:\HTSA, run:
+@'
+from pyspark.sql import SparkSession
+
+spark = (
+    SparkSession.builder
+    .appName("HTSA-Setup-Test")
+    .master("local[*]")
+    .config("spark.driver.memory", "2g")
+    .getOrCreate()
+)
+
+print("Spark version:", spark.version)
+
+data = [
+    (1, "Great stay", 5),
+    (2, "Very clean room", 5),
+    (3, "Could be better", 3),
+]
+
+df = spark.createDataFrame(
+    data,
+    ["review_id", "review_text", "rating"]
+)
+
+df.show(truncate=False)
+
+print("Number of test rows:", df.count())
+
+spark.stop()
+'@ | Set-Content -Encoding UTF8 .\test_spark.py
+
+
+This creates a Python file named test_spark.py.
+8.2 Run the test
+python .\test_spark.py
+
+
+8.3 Expected result
+You should see:
+Spark version: ...
++---------+----------------+------+
+|review_id|review_text     |rating|
++---------+----------------+------+
+|1        |Great stay      |5     |
+|2        |Very clean room |5     |
+|3        |Could be better |3     |
++---------+----------------+------+
+
+Number of test rows: 3
+
+
+The exact Spark version and table formatting may differ.
+
+Setup test successful
+ means Spark started, processed the sample DataFrame, and returned the expected three rows.
+Do not mark the test as successful until you have run it yourself.
+
+9. Create the Project Folder Structure
+We should organize our project before beginning data engineering.
+9.1 Recommended structure
+C:\HTSA
+│
+├── .venv/
+│
+├── data/
+│   ├── raw/
+│   │   ├── listings.csv.gz
+│   │   ├── calendar.csv.gz
+│   │   ├── reviews.csv.gz
+│   │   └── neighbourhoods.geojson
+│   │
+│   ├── processed/
+│   │
+│   └── outputs/
+│
+├── notebooks/
+│
+├── src/
+│   ├── __init__.py
+│   ├── ingestion.py
+│   ├── cleaning.py
+│   ├── transformation.py
+│   └── quality_checks.py
+│
+├── reports/
+│
+├── test_spark.py
+├── requirements.txt
+└── README.md
+
+
+9.2 Create folders using PowerShell
+Run:
+$folders = @(
+    "data\raw",
+    "data\processed",
+    "data\outputs",
+    "notebooks",
+    "src",
+    "reports"
+)
+
+foreach ($folder in $folders) {
+    New-Item -ItemType Directory -Path $folder -Force | Out-Null
+}
+
+
+9.3 Understand the folders
+Folder	Purpose
+.venv	Python virtual environment
+data/raw	Original downloaded datasets
+data/processed	Cleaned and transformed datasets
+data/outputs	Generated analytical results
+notebooks	Experiments and data exploration
+src	Main Python source code
+reports	Project reports and documentation
+
+Important: Never overwrite the original downloaded files in data/raw. Keep them unchanged so the team can reproduce the cleaning process.
+
+10. Save Python Dependencies
+Once all required project packages are installed, save them into a file.
+
+Run:
+python -m pip freeze > requirements.txt
+
+
+This creates:
+requirements.txt
+
+
+The file records the installed package versions.
+
+To install the same dependencies on another computer:
+python -m pip install -r requirements.txt
+
+
+Only generate the final requirements file after installing the packages that the project actually needs.
+
+11. Useful PowerShell Commands
+These are the commands you will use regularly.
+Task	Command
+Navigate to project	cd C:\HTSA
+Activate environment	.\.venv\Scripts\Activate.ps1
+Deactivate environment	deactivate
+Check Python	python --version
+Check Java	java -version
+Check JAVA_HOME	echo $env:JAVA_HOME
+Check PySpark	python -c "import pyspark; print(pyspark.__version__)"
+Run Spark test	python .\test_spark.py
+Upgrade pip	python -m pip install --upgrade pip
+Install a package	python -m pip install package_name
+Save dependencies	python -m pip freeze > requirements.txt
+
+Remember: Every time you open a new PowerShell window, navigate to C:\HTSA and activate .venv before running project scripts.
+
+12. Troubleshooting
+Problem 1: Java is not recognized
+Error:
+java is not recognized as an internal or external command
+
+
+Solution:
+$env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot"
+$env:Path = "$env:JAVA_HOME\bin;$env:Path"
+
+
+Then check:
+java -version
+
+
+Problem 2: JAVA_HOME still points to Java 8
+Set the correct location:
+setx JAVA_HOME "C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot"
+
+
+Close PowerShell and open it again.
+
+Verify:
+echo $env:JAVA_HOME
+
+
+Problem 3: PowerShell does not allow virtual environment activation
+Run:
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+
+
+Then:
+.\.venv\Scripts\Activate.ps1
+
+
+Problem 4: No module named pyspark
+Check whether the environment is active:
+(.venv) PS C:\HTSA>
+
+
+Then install:
+python -m pip install pyspark
+
+
+Problem 5: Spark Java gateway error
+Run the following diagnostic commands:
+java -version
+
+
+echo $env:JAVA_HOME
+
+
+where.exe java
+
+
+python --version
+
+
+python -c "import pyspark; print(pyspark.__version__)"
+
+
+Check that Java 17 is selected and the virtual environment is active. Keep the full error message so it can be diagnosed accurately.
+Problem 6: Computer becomes slow
+Your computer has limited RAM, so:
+- Start with small datasets.
+- Process one large CSV at a time.
+- Avoid loading all datasets into memory simultaneously.
+- Use Spark DataFrame operations rather than collecting large datasets into Python lists.
+- Save intermediate results to Parquet.
+The 2 GB driver-memory setting in the test is only for the small demonstration. It is not a universal setting for all workloads.
+
+13. How We Will Use Spark in Group F
+Our project uses public Inside Airbnb datasets.
+13.1 Dataset overview
+Dataset	Information
+listings.csv.gz	Listing attributes, room type, location, host information and advertised price
+calendar.csv.gz	Daily availability and calendar price
+reviews.csv.gz	Guest review text, review date and listing ID
+neighbourhoods.geojson	Neighbourhood boundaries
+
+13.2 Planned data engineering workflow
+1. Data ingestion
+   
+   Download and preserve the original datasets in data/raw.
+2. Data inspection
+   
+   Examine column names, schemas, missing values and row counts.
+3. Data cleaning
+   
+   Clean dates, prices, IDs, missing values and review text.
+4. Data transformation
+   
+   Convert data types, remove duplicates and prepare analytical columns.
+5. Data integration
+   
+   Join guest reviews to listing information using listing_id.
+6. Data storage
+   
+   Save cleaned datasets in Parquet format under data/processed.
+7. Data quality
+   
+   Check duplicates, missing values, invalid dates and join results.
+8. Analytics preparation
+   
+   Prepare datasets for sentiment analysis, price analysis and BI dashboards.
+13.3 Important analytical limitations
+1. A calendar date marked unavailable does not prove a confirmed booking. Use the term availability-based occupancy proxy, not confirmed occupancy.
+2. Advertised price multiplied by unavailable days is not actual revenue. Do not report it as confirmed host income.
+3. For English review sentiment analysis, document language filtering and evaluate the model.
+4. If VADER is used to create initial labels, treat them as silver labels. Use a manually labelled gold test set to evaluate model performance.
+5. For price prediction, split data by listing when multiple records belong to the same listing to reduce data leakage.
+6. If we use .master("local[*]"), describe the processing as local Spark execution. Do not claim that we used a multi-node cluster.
+
+14. Setup Completion Checklist
+Use this checklist to track your progress.
+- [x] Python 3.10 installed.
+- [x] Java 17 installed.
+- [x] JAVA_HOME updated to Java 17.
+- [ ] Project directory C:\HTSA verified.
+- [ ] Virtual environment .venv created.
+- [ ] Virtual environment activated.
+- [ ] pip upgraded.
+- [ ] PySpark installed.
+- [ ] Spark test completed successfully.
+- [ ] Project folders created.
+- [ ] Dependencies saved in requirements.txt.
+
+15. Official Documentation
+- Apache Spark: https://spark.apache.org/docs/latest/
+- PySpark API: https://spark.apache.org/docs/latest/api/python/
+- Eclipse Temurin JDK 17: https://adoptium.net/temurin/releases/?version=17
+- Python downloads: https://www.python.org/downloads/
+- Inside Airbnb datasets: https://insideairbnb.com/get-the-data/
+
+16. Current Setup Status
+Completed:
+- Python 3.10 is available.
+- Java 17 is installed.
+- Java 17 is first in the Java executable search results.
+- JAVA_HOME points to Java 17.
+Next actions:
+1. Finish installing PySpark.
+2. Verify the PySpark installation.
+3. Create test_spark.py.
+4. Run the Spark test.
+5. Create the project folders.
+6. Begin the Week 2 ETL pipeline.
+End of setup guide.
+
+You can save this response as Group_F_Windows_PySpark_Setup_Guide.md in C:\HTSA.

@@ -1,0 +1,294 @@
+{
+  "project": "Group F - Hospitality & Tourism Sentiment Analysis",
+  "pipeline": "Week 2 Data Engineering Pipeline",
+  "started_at_utc": "2026-12-08T14:55:43.983169+00:00",
+  "cities": [
+    "london",
+    "new_york"
+  ],
+  "steps": [
+    {
+      "city": "london",
+      "dataset": "listings",
+      "selected_columns": [
+        "id",
+        "host_id",
+        "name",
+        "description",
+        "neighborhood_overview",
+        "host_is_superhost",
+        "host_identity_verified",
+        "neighbourhood_cleansed",
+        "latitude",
+        "longitude",
+        "property_type",
+        "room_type",
+        "accommodates",
+        "bathrooms",
+        "bedrooms",
+        "amenities",
+        "price",
+        "minimum_nights",
+        "maximum_nights",
+        "availability_365",
+        "number_of_reviews",
+        "review_scores_rating",
+        "review_scores_accuracy",
+        "review_scores_cleanliness",
+        "review_scores_checkin",
+        "review_scores_communication",
+        "review_scores_location",
+        "review_scores_value"
+      ],
+      "missing_expected_columns": []
+    },
+    {
+      "city": "london",
+      "dataset": "listings_clean",
+      "rows_written": 91954
+    },
+    {
+      "city": "london",
+      "dataset": "calendar",
+      "selected_columns": [
+        "listing_id",
+        "date",
+        "available",
+        "minimum_nights",
+        "maximum_nights"
+      ],
+      "missing_expected_columns": []
+    },
+    {
+      "city": "london",
+      "dataset": "calendar_clean",
+      "rows_written": 33563890
+    },
+    {
+      "city": "london",
+      "dataset": "reviews",
+      "selected_columns": [
+        "listing_id",
+        "id",
+        "date",
+        "reviewer_id",
+        "comments"
+      ],
+      "missing_expected_columns": []
+    },
+    {
+      "city": "london",
+      "dataset": "reviews_clean",
+      "rows_written": 2313388
+    },
+    {
+      "city": "new_york",
+      "dataset": "listings",
+      "selected_columns": [
+        "id",
+        "host_id",
+        "name",
+        "description",
+        "neighborhood_overview",
+        "host_is_superhost",
+        "host_identity_verified",
+        "neighbourhood_cleansed",
+        "latitude",
+        "longitude",
+        "property_type",
+        "room_type",
+        "accommodates",
+        "bathrooms",
+        "bedrooms",
+        "amenities",
+        "price",
+        "minimum_nights",
+        "maximum_nights",
+        "availability_365",
+        "number_of_reviews",
+        "review_scores_rating",
+        "review_scores_accuracy",
+        "review_scores_cleanliness",
+        "review_scores_checkin",
+        "review_scores_communication",
+        "review_scores_location",
+        "review_scores_value"
+      ],
+      "missing_expected_columns": []
+    },
+    {
+      "city": "new_york",
+      "dataset": "listings_clean",
+      "rows_written": 29918
+    },
+    {
+      "city": "new_york",
+      "dataset": "calendar",
+      "selected_columns": [
+        "listing_id",
+        "date",
+        "available",
+        "minimum_nights",
+        "maximum_nights"
+      ],
+      "missing_expected_columns": []
+    },
+    {
+      "city": "new_york",
+      "dataset": "calendar_clean",
+      "rows_written": 10920077
+    },
+    {
+      "city": "new_york",
+      "dataset": "reviews",
+      "selected_columns": [
+        "listing_id",
+        "id",
+        "date",
+        "reviewer_id",
+        "comments"
+      ],
+      "missing_expected_columns": []
+    },
+    {
+      "city": "new_york",
+      "dataset": "reviews_clean",
+      "rows_written": 999098
+    },
+    {
+      "dataset": "reviews_enriched",
+      "rows_written": 3312486
+    },
+    {
+      "dataset": "listing_review_summary",
+      "rows_written": 92863
+    },
+    {
+      "dataset": "neighbourhood_summary",
+      "rows_written": 628
+    },
+    {
+      "dataset": "calendar_availability_summary",
+      "rows_written": 121872
+    }
+  ],
+  "quality": [
+    {
+      "city": "london",
+      "dataset": "listings_clean",
+      "row_count": 91954,
+      "duplicate_listing_id_groups": 0,
+      "missing_price_count": 32049,
+      "invalid_price_count": 32073,
+      "nulls": {
+        "listing_id": 0,
+        "host_id": 0,
+        "neighbourhood_cleansed": 0,
+        "room_type": 0,
+        "price": 32049,
+        "latitude": 0,
+        "longitude": 0
+      }
+    },
+    {
+      "city": "london",
+      "dataset": "calendar_clean",
+      "row_count": 33563890,
+      "duplicate_listing_date_groups": 0,
+      "nulls": {
+        "listing_id": 0,
+        "date": 0,
+        "available": 0
+      }
+    },
+    {
+      "city": "london",
+      "dataset": "reviews_clean",
+      "row_count": 2313388,
+      "duplicate_review_id_groups": 0,
+      "english_candidate_count": 2229504,
+      "nulls": {
+        "id": 0,
+        "listing_id": 0,
+        "review_date": 0,
+        "comments_clean": 0
+      }
+    },
+    {
+      "city": "new_york",
+      "dataset": "listings_clean",
+      "row_count": 29918,
+      "duplicate_listing_id_groups": 0,
+      "missing_price_count": 10512,
+      "invalid_price_count": 10522,
+      "nulls": {
+        "listing_id": 0,
+        "host_id": 0,
+        "neighbourhood_cleansed": 0,
+        "room_type": 0,
+        "price": 10512,
+        "latitude": 0,
+        "longitude": 0
+      }
+    },
+    {
+      "city": "new_york",
+      "dataset": "calendar_clean",
+      "row_count": 10920077,
+      "duplicate_listing_date_groups": 0,
+      "nulls": {
+        "listing_id": 0,
+        "date": 0,
+        "available": 0
+      }
+    },
+    {
+      "city": "new_york",
+      "dataset": "reviews_clean",
+      "row_count": 999098,
+      "duplicate_review_id_groups": 0,
+      "english_candidate_count": 973156,
+      "nulls": {
+        "id": 0,
+        "listing_id": 0,
+        "review_date": 0,
+        "comments_clean": 0
+      }
+    },
+    {
+      "city": "london",
+      "dataset": "reviews_enriched",
+      "row_count": 2313388,
+      "matched_listing_rows": 2313388,
+      "unmatched_listing_rows": 0,
+      "match_rate_pct": 100.0
+    },
+    {
+      "city": "new_york",
+      "dataset": "reviews_enriched",
+      "row_count": 999098,
+      "matched_listing_rows": 999098,
+      "unmatched_listing_rows": 0,
+      "match_rate_pct": 100.0
+    }
+  ],
+  "outputs": {
+    "listings_clean/london": "C:\\HTSA\\data\\processed\\listings_clean\\city=london",
+    "calendar_clean/london": "C:\\HTSA\\data\\processed\\calendar_clean\\city=london",
+    "reviews_clean/london": "C:\\HTSA\\data\\processed\\reviews_clean\\city=london",
+    "listings_clean/new_york": "C:\\HTSA\\data\\processed\\listings_clean\\city=new_york",
+    "calendar_clean/new_york": "C:\\HTSA\\data\\processed\\calendar_clean\\city=new_york",
+    "reviews_clean/new_york": "C:\\HTSA\\data\\processed\\reviews_clean\\city=new_york",
+    "reviews_enriched": "C:\\HTSA\\data\\processed\\reviews_enriched",
+    "listing_review_summary": "C:\\HTSA\\data\\processed\\listing_review_summary",
+    "neighbourhood_summary": "C:\\HTSA\\data\\processed\\neighbourhood_summary",
+    "calendar_availability_summary": "C:\\HTSA\\data\\processed\\calendar_availability_summary"
+  },
+  "notes": [
+    "Calendar snapshot contains no price column; price analysis uses listings.price (asking price).",
+    "Availability is treated as an occupancy proxy (not confirmed bookings).",
+    "Review language detection is a simple ASCII-ratio heuristic (full language detection is a next step)."
+  ],
+  "finished_at_utc": "2026-12-08T15:12:09.593079+00:00",
+  "duration_seconds": 985.61
+}
