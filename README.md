@@ -17,6 +17,7 @@ Combine structured Airbnb listing/pricing data with guest review text and neighb
 - PySpark: installed (`requirements.txt`)
 - Raw data staged in `data/raw/london` and `data/raw/new_york`
 - Spark smoke test: passes (`test_spark.py`) when PySpark Python env vars are set (see below)
+- Week 2 ETL pipeline: implemented and executed (`src/pipeline.py`), with Parquet outputs in `data/processed/` and reports in `reports/`
 
 ## Folder layout
 
@@ -30,11 +31,15 @@ C:\HTSA
 ├── notebooks/          # Exploration/experiments
 ├── reports/            # Generated reports
 ├── src/                # Pipeline code
-│   ├── ingestion.py
-│   ├── exploration.py
-│   ├── cleaning.py
-│   ├── transformation.py
-│   └── quality_checks.py
+│   ├── __init__.py
+│   ├── config.py       # Paths, cities, and selected column schemas
+│   ├── spark_session.py# SparkSession builder
+│   ├── ingestion.py    # Raw CSV.GZ loading utilities
+│   ├── exploration.py  # Initial data profiling script
+│   ├── cleaning.py     # Type casting, price/date/boolean/text cleaning, dedupe
+│   ├── transformation.py # Joins and summary aggregations
+│   ├── quality_checks.py # Null, duplicate, and join-match checks
+│   └── pipeline.py     # End-to-end Week 2 ETL runner
 ├── test_spark.py
 ├── requirements.txt
 └── setup.txt
@@ -62,6 +67,31 @@ $env:PYSPARK_PYTHON = "C:\HTSA\.venv\Scripts\python.exe"
 $env:PYSPARK_DRIVER_PYTHON = "C:\HTSA\.venv\Scripts\python.exe"
 python .\src\exploration.py
 ```
+
+## Week 2 ETL pipeline
+
+Run the full PySpark ETL pipeline (ingests `listings`, `calendar`, and `reviews` for London and New York, cleans/merges them, writes Parquet to `data/processed/`, and generates `reports/week2_pipeline_report.md` and `.json`):
+
+```powershell
+cd C:\HTSA
+.\.venv\Scripts\Activate.ps1
+$env:PYSPARK_PYTHON = "C:\HTSA\.venv\Scripts\python.exe"
+$env:PYSPARK_DRIVER_PYTHON = "C:\HTSA\.venv\Scripts\python.exe"
+python .\src\pipeline.py
+```
+
+To run for a single city:
+
+```powershell
+python .\src\pipeline.py --cities london
+```
+
+## Reports
+
+- `reports/exploration_report.txt` — Initial dataset profiling
+- `reports/week2_pipeline_report.md` / `.json` — Pipeline run metrics and data-quality checks
+- `reports/Week2_Presentation_Report.md` — Week 2 presentation summary
+- `reports/week2_delivery_report.md` — Week 2 deliverable checklist against course requirements
 
 ## Notes
 
