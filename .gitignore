@@ -32,3 +32,7 @@ Thumbs.db
 # Logs & temporary files
 *.log
 *.tmp
+
+# Intermediate HTML produced when building report PDFs (PDFs are kept)
+reports/Week*.html
+reports/week*_report.html

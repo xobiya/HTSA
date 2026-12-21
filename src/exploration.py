@@ -54,6 +54,8 @@ def load_dataset(spark, city, dataset):
         spark.read
         .option("header", "true")
         .option("inferSchema", "false")
+        .option("multiLine", "true")
+        .option("quote", '"')
         .option("mode", "PERMISSIVE")
         .option("escape", '"')
         .csv(str(path))

@@ -1,0 +1,7 @@
+city,sentiment_label,review_count,avg_compound
+london,neutral,196402,7.020600604881829e-05
+london,negative,127682,-0.5847627754891145
+london,positive,1905158,0.8450897894033723
+new_york,negative,42654,-0.5571034017911566
+new_york,positive,868820,0.8438200936902707
+new_york,neutral,61596,6.756769920124684e-05

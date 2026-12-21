@@ -1,3 +1,14 @@
+# Core ETL
 py4j==0.10.9.9
 pyspark==4.2.1
 typing_extensions==4.16.0
+
+# Cleaning, analysis, dashboard and report generation
+numpy==2.2.6
+pandas==2.3.3
+pyarrow==25.0.1
+matplotlib==3.10.9
+plotly==7.2.0
+vaderSentiment==3.3.2
+langdetect==1.0.9
+markdown==3.10.3

@@ -1,0 +1,61 @@
+city,sentiment_label,theme,review_count,mentions,mention_rate
+london,neutral,Cleanliness,19970,1343,0.06725087631447171
+london,neutral,Location,19970,4603,0.23049574361542313
+london,neutral,Check in,19970,1628,0.0815222834251377
+london,neutral,Host and communication,19970,2166,0.1084626940410616
+london,neutral,Comfort and amenities,19970,4587,0.2296945418127191
+london,neutral,Noise,19970,1310,0.06559839759639459
+london,neutral,Value and price,19970,875,0.043815723585378066
+london,neutral,Accuracy and listing,19970,1767,0.0884827240861292
+london,neutral,Transport and access,19970,4103,0.20545818728092138
+london,neutral,Safety and issues,19970,339,0.01697546319479219
+london,negative,Cleanliness,32731,13642,0.4167914209770554
+london,negative,Location,32731,12484,0.381412116953347
+london,negative,Check in,32731,11012,0.3364394610613791
+london,negative,Host and communication,32731,11809,0.3607894656441905
+london,negative,Comfort and amenities,32731,20599,0.6293422138034279
+london,negative,Noise,32731,6406,0.19571659894289817
+london,negative,Value and price,32731,5487,0.16763924108643183
+london,negative,Accuracy and listing,32731,7183,0.21945556200543828
+london,negative,Transport and access,32731,6519,0.19916898353243104
+london,negative,Safety and issues,32731,6703,0.20479056551892702
+london,positive,Cleanliness,1632080,536250,0.3285684525268369
+london,positive,Location,1632080,961891,0.5893651046517328
+london,positive,Check in,1632080,320699,0.1964971079849027
+london,positive,Host and communication,1632080,853830,0.5231545022302828
+london,positive,Comfort and amenities,1632080,818739,0.5016537179550022
+london,positive,Noise,1632080,224961,0.1378369932846429
+london,positive,Value and price,1632080,127213,0.07794532130777904
+london,positive,Accuracy and listing,1632080,191515,0.11734412528797608
+london,positive,Transport and access,1632080,524300,0.32124650752414097
+london,positive,Safety and issues,1632080,78607,0.04816369295622763
+new_york,negative,Cleanliness,15338,5585,0.36412830877559005
+new_york,negative,Location,15338,5133,0.33465901682096755
+new_york,negative,Check in,15338,4615,0.30088668666058155
+new_york,negative,Host and communication,15338,4885,0.31849002477506844
+new_york,negative,Comfort and amenities,15338,8434,0.5498761246577129
+new_york,negative,Noise,15338,2708,0.17655496153344635
+new_york,negative,Value and price,15338,2871,0.18718216195071066
+new_york,negative,Accuracy and listing,15338,3104,0.20237319076802712
+new_york,negative,Transport and access,15338,3063,0.19970009127656801
+new_york,negative,Safety and issues,15338,2685,0.17505541791628634
+new_york,positive,Cleanliness,753114,259955,0.3451735062686393
+new_york,positive,Location,753114,423917,0.5628855657974755
+new_york,positive,Check in,753114,143887,0.19105606853676868
+new_york,positive,Host and communication,753114,374777,0.49763648000169963
+new_york,positive,Comfort and amenities,753114,373027,0.49531279461011213
+new_york,positive,Noise,753114,99904,0.13265455163494505
+new_york,positive,Value and price,753114,68076,0.09039268955297604
+new_york,positive,Accuracy and listing,753114,98220,0.13041850237812602
+new_york,positive,Transport and access,753114,239233,0.3176584155917962
+new_york,positive,Safety and issues,753114,59046,0.07840247293238474
+new_york,neutral,Cleanliness,9737,600,0.06162062236828592
+new_york,neutral,Location,9737,2190,0.2249152716442436
+new_york,neutral,Check in,9737,800,0.08216082982438122
+new_york,neutral,Host and communication,9737,1040,0.1068090787716956
+new_york,neutral,Comfort and amenities,9737,2281,0.23426106603676697
+new_york,neutral,Noise,9737,592,0.06079901407004211
+new_york,neutral,Value and price,9737,594,0.06100441614460306
+new_york,neutral,Accuracy and listing,9737,1050,0.10783608914450037
+new_york,neutral,Transport and access,9737,1773,0.18208893909828489
+new_york,neutral,Safety and issues,9737,165,0.016945671151278627
