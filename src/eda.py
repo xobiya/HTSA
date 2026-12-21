@@ -1036,7 +1036,13 @@ def build_dashboard(exports, dist, monthly, nb_sent, top_terms, themes, kpis):
     }
     cityButtons.forEach(b => b.addEventListener('click', () => showCity(b.dataset.cityBtn)));
     pageButtons.forEach(b => b.addEventListener('click', () => showPage(b.dataset.pageBtn)));
-    showCity('london'); showPage('market');
+    function applyInitialView() {
+      const params = new URLSearchParams(window.location.search);
+      const city = params.get('city') === 'new_york' ? 'new_york' : 'london';
+      const page = ['market', 'demand', 'sentiment', 'themes'].includes(params.get('page')) ? params.get('page') : 'market';
+      showCity(city); showPage(page);
+    }
+    applyInitialView();
     """
 
     html = f"""<!DOCTYPE html>
