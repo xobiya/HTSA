@@ -41,21 +41,27 @@ Place the Inside Airbnb public snapshot files under:
 - `data/raw/london/` (`listings.csv.gz`, `calendar.csv.gz`, `reviews.csv.gz`, `neighbourhoods.geojson`)
 - `data/raw/new_york/` (`listings.csv.gz`, `calendar.csv.gz`, `reviews.csv.gz`, `neighbourhoods.geojson`)
 
-### 4. Open Dashboard v1 (fastest way to view results)
-If `reports/dashboard_v1.html` already exists, open it directly in your default browser:
-
+### 4. Launch the Unified Web App (All Dashboards, ML UI & Reports in One Sidebar Menu)
 ```powershell
-Start-Process .\reports\dashboard_v1.html
+python -m ml.app
+# Then open: http://127.0.0.1:8501
 ```
 
-Or serve it locally on `http://localhost:8000`:
+Includes one sidebar menu for **Overview**, **BI Dashboard v1 (Week 3)**, **EDA Figures**, **Live ML Price Predictor (Week 4)**, **Model Comparison & RQ5**, **ML Diagnostic Charts**, and **Project Reports**.
 
-```powershell
-python -m http.server 8000 --directory .\reports
-# Then open: http://localhost:8000/dashboard_v1.html
-```
+*(Or open the static Week 3 Dashboard v1 directly with `Start-Process .\reports\dashboard_v1.html`.)*
 
-*(To regenerate the dashboard, CSV exports, and figures from `data/processed/`, run `python .\src\eda.py`.)*
+### 5. All Service Commands Reference
+| Task | Command |
+|---|---|
+| Spark smoke test | `python .\test_spark.py` |
+| Week 2/3 full ETL pipeline (both cities) | `python .\src\pipeline.py` |
+| Week 3 EDA, exports, figures & Dashboard v1 | `python .\src\eda.py` |
+| Rebuild Week 2/3 Markdown & PDF reports | `python .\src\build_reports.py && python .\src\build_pdfs.py` |
+| Week 4 ML training, CV & tuning | `python -m ml.src.train --cities london new_york --folds 3 --seed 42` |
+| Week 4 ML diagnostic figures | `python -m ml.src.visualize` |
+| Week 4 ML automated tests | `python -m unittest ml.tests.test_ml_pipeline -v` |
+| **Start Unified Web App (all views + live ML)** | **`python -m ml.app`** (`http://127.0.0.1:8501`) |
 
 ---
 
