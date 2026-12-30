@@ -4,6 +4,61 @@ Big Data Analytics & Business Intelligence mini project (G5SE A, Section A, 2019
 
 This repository contains the PySpark ETL pipeline, exploratory BI analysis, dashboard artifacts and reports for **Group F** using Inside Airbnb public snapshots for **London** and **New York**.
 
+## Quick Start (for anyone setting up this project)
+
+### 1. Prerequisites
+- **Python 3.10**
+- **Java 17** (required by Apache Spark 4.2.1; set `JAVA_HOME` in your environment)
+- *(Optional)* **wkhtmltopdf** (`C:\Program Files\wkhtmltopdf\bin\wkhtmltopdf.exe`) only if rebuilding PDFs with `src/build_pdfs.py`
+
+### 2. Clone & install dependencies (Windows PowerShell)
+
+```powershell
+git clone https://github.com/xobiya/HTSA.git
+cd HTSA
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+Set these environment variables in each PowerShell session before running Spark scripts:
+
+```powershell
+$env:PYSPARK_PYTHON = "$PWD\.venv\Scripts\python.exe"
+$env:PYSPARK_DRIVER_PYTHON = "$PWD\.venv\Scripts\python.exe"
+$env:PYTHONIOENCODING = "utf-8"
+```
+
+Verify Spark works:
+
+```powershell
+python .\test_spark.py
+```
+
+### 3. Download raw data (only if `data/raw/` is missing)
+Place the Inside Airbnb public snapshot files under:
+- `data/raw/london/` (`listings.csv.gz`, `calendar.csv.gz`, `reviews.csv.gz`, `neighbourhoods.geojson`)
+- `data/raw/new_york/` (`listings.csv.gz`, `calendar.csv.gz`, `reviews.csv.gz`, `neighbourhoods.geojson`)
+
+### 4. Open Dashboard v1 (fastest way to view results)
+If `reports/dashboard_v1.html` already exists, open it directly in your default browser:
+
+```powershell
+Start-Process .\reports\dashboard_v1.html
+```
+
+Or serve it locally on `http://localhost:8000`:
+
+```powershell
+python -m http.server 8000 --directory .\reports
+# Then open: http://localhost:8000/dashboard_v1.html
+```
+
+*(To regenerate the dashboard, CSV exports, and figures from `data/processed/`, run `python .\src\eda.py`.)*
+
+---
+
 ## Project goals and research questions
 
 Combine Airbnb listing/price/calendar data with guest review text and neighbourhood boundaries to:
@@ -74,8 +129,8 @@ cd C:\HTSA
 Always set these environment variables on this machine so Spark driver/workers use the venv Python and UTF-8 output:
 
 ```powershell
-$env:PYSPARK_PYTHON = "C:\HTSA\.venv\Scripts\python.exe"
-$env:PYSPARK_DRIVER_PYTHON = "C:\HTSA\.venv\Scripts\python.exe"
+$env:PYSPARK_PYTHON = "$PWD\.venv\Scripts\python.exe"
+$env:PYSPARK_DRIVER_PYTHON = "$PWD\.venv\Scripts\python.exe"
 $env:PYTHONIOENCODING = "utf-8"
 ```
 
@@ -132,6 +187,23 @@ python .\src\build_reports.py
 # Markdown -> styled HTML -> PDF using wkhtmltopdf
 python .\src\build_pdfs.py
 ```
+
+## Run the Week 4 ML Pipeline (Phase 1)
+
+After `data/processed/listing_master` is built, run the PySpark MLlib nightly-price regression pipeline (`Linear Regression`, `Decision Tree`, `Random Forest`, `GBT`, plus a Neighbourhood × Room-Type median baseline and RQ5 sentiment ablation):
+
+```powershell
+# Train, cross-validate, tune, and evaluate models for both cities
+python -m ml.src.train --cities london new_york --folds 3 --seed 42
+
+# Generate diagnostic plots (actual vs. predicted, residuals, feature importances, RQ5 ablation)
+python -m ml.src.visualize
+
+# Run automated unit and integration tests
+python -m unittest ml.tests.test_ml_pipeline -v
+```
+
+See `ml/README.md` and `ml/reports/` for full ML documentation and results.
 
 ## Dashboard v1 (Week 3)
 

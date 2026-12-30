@@ -1,0 +1,8 @@
+# Week 4 ML Pipeline Dependencies
+# Uses existing repository venv (PySpark MLlib — no extra packages required)
+pyspark==4.2.1
+pyarrow==25.0.1
+pandas==2.3.3
+numpy==2.2.6
+matplotlib==3.10.9
+markdown==3.10.3
