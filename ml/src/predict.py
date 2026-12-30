@@ -7,7 +7,7 @@ from pyspark.ml import PipelineModel
 from pyspark.sql import DataFrame, SparkSession
 from pyspark.sql import functions as F
 
-from ml.config.ml_config import MODELS_DIR
+from ml.config.ml_config import CORE_BOOL_FEATURES, MODELS_DIR, SENTIMENT_BOOL_FEATURES
 from ml.src.feature_engineering import add_engineered_features
 from ml.src.preprocessing import (
     apply_numeric_clip_bounds,
@@ -41,7 +41,7 @@ def predict_nightly_price(
     artifacts = meta["preprocessing_artifacts"]
     cat_cols = meta["categorical_features"]
     num_cols = meta["selected_numeric_features"]
-    bool_cols = [c for c in num_cols if c.startswith("has_") or c.startswith("host_is_") or c.startswith("host_identity_") or c.endswith("_imputed") or c.startswith("is_")]
+    bool_cols = list(CORE_BOOL_FEATURES) + list(SENTIMENT_BOOL_FEATURES)
 
     out = add_engineered_features(df, city=city, include_sentiment=True)
     out = fill_missing_categoricals(cast_booleans_to_int(out, bool_cols), cat_cols)

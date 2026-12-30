@@ -1,0 +1,21 @@
+city,feature_set,model_key,model_name,stage,cv_log_rmse,training_time_sec,best_params,rmse,mae,mse,r2,mape_pct,log_rmse,log_mae,log_r2,n_rows,num_folds,num_param_configs
+london,core_plus_sentiment,median_baseline,Neighbourhood x Room-Type Median Baseline,baseline,,0.0,{},169.2265,93.9349,28637.6189,0.2265,40.0,0.5203,0.3975,0.499,11764,,
+london,core_plus_sentiment,linear_regression,Linear Regression (ElasticNet),untuned,,21.66,{},196.2163,67.2269,38500.8237,-0.0399,29.27,0.3802,0.2779,0.7324,11764,,
+london,core_plus_sentiment,linear_regression,Linear Regression (ElasticNet),tuned,0.393,83.09,"{""elasticNetParam"": 0.0, ""regParam"": 0.001}",195.1349,67.1855,38077.626,-0.0285,29.26,0.3802,0.2779,0.7325,11764,3.0,6.0
+london,core_plus_sentiment,decision_tree,Decision Tree Regressor,untuned,,5.74,{},134.1191,74.1877,17987.9235,0.5142,33.9,0.43,0.3222,0.6577,11764,,
+london,core_plus_sentiment,decision_tree,Decision Tree Regressor,tuned,0.4096,135.52,"{""maxDepth"": 10, ""minInstancesPerNode"": 20}",122.619,66.6701,15035.4272,0.5939,30.19,0.3912,0.2891,0.7168,11764,3.0,6.0
+london,core_plus_sentiment,random_forest,Random Forest Regressor,untuned,,16.57,{},122.0792,64.8826,14903.3289,0.5975,29.0,0.3784,0.2811,0.7351,11764,,
+london,core_plus_sentiment,random_forest,Random Forest Regressor,tuned,0.379,260.08,"{""maxDepth"": 10, ""numTrees"": 40}",116.7707,61.8934,13635.3883,0.6317,27.7,0.3642,0.2688,0.7546,11764,3.0,4.0
+london,core_plus_sentiment,gbt_regressor,Gradient-Boosted Trees (GBT),untuned,,47.08,{},117.1296,62.4312,13719.3467,0.6294,27.99,0.3674,0.2696,0.7502,11764,,
+london,core_plus_sentiment,gbt_regressor,Gradient-Boosted Trees (GBT),tuned,0.3794,13963.19,"{""maxDepth"": 6, ""maxIter"": 40}",113.9643,60.824,12987.8671,0.6492,27.17,0.3576,0.2624,0.7633,11764,3.0,4.0
+london,core_only,gbt_regressor,Gradient-Boosted Trees (GBT) (Core Only),ablation,,87.77,"{""maxDepth"": 6, ""maxIter"": 40}",113.8284,61.4035,12956.8958,0.65,27.56,0.3601,0.2658,0.7601,11764,,
+new_york,core_plus_sentiment,median_baseline,Neighbourhood x Room-Type Median Baseline,baseline,,0.0,{},264.3174,139.359,69863.6769,0.2427,47.95,0.6594,0.496,0.3795,3770,,
+new_york,core_plus_sentiment,linear_regression,Linear Regression (ElasticNet),untuned,,6.59,{},257.1392,94.9355,66120.5664,0.2833,28.99,0.3896,0.2856,0.7834,3770,,
+new_york,core_plus_sentiment,linear_regression,Linear Regression (ElasticNet),tuned,0.3841,107.63,"{""elasticNetParam"": 0.5, ""regParam"": 0.001}",251.6588,94.5911,63332.1588,0.3135,28.97,0.3896,0.2858,0.7834,3770,3.0,6.0
+new_york,core_plus_sentiment,decision_tree,Decision Tree Regressor,untuned,,5.71,{},210.7364,106.4921,44409.84,0.5186,36.18,0.4727,0.351,0.6812,3770,,
+new_york,core_plus_sentiment,decision_tree,Decision Tree Regressor,tuned,0.4059,146.05,"{""maxDepth"": 14, ""minInstancesPerNode"": 20}",186.1245,91.2449,34642.3405,0.6245,29.65,0.3979,0.2885,0.7741,3770,3.0,6.0
+new_york,core_plus_sentiment,random_forest,Random Forest Regressor,untuned,,11.05,{},182.2936,86.9333,33230.9579,0.6398,27.74,0.3746,0.2758,0.7998,3770,,
+new_york,core_plus_sentiment,random_forest,Random Forest Regressor,tuned,0.3549,245.91,"{""maxDepth"": 10, ""numTrees"": 40}",171.9504,80.8708,29566.9339,0.6795,25.56,0.3522,0.255,0.8229,3770,3.0,4.0
+new_york,core_plus_sentiment,gbt_regressor,Gradient-Boosted Trees (GBT),untuned,,46.27,{},180.2861,88.9562,32503.0768,0.6477,28.34,0.3815,0.2771,0.7924,3770,,
+new_york,core_plus_sentiment,gbt_regressor,Gradient-Boosted Trees (GBT),tuned,0.3747,607.67,"{""maxDepth"": 6, ""maxIter"": 40}",173.7643,83.9496,30194.0486,0.6727,26.85,0.3668,0.2633,0.808,3770,3.0,4.0
+new_york,core_only,random_forest,Random Forest Regressor (Core Only),ablation,,27.15,"{""maxDepth"": 10, ""numTrees"": 40}",173.1596,81.6712,29984.241,0.675,25.88,0.3564,0.2582,0.8187,3770,,
