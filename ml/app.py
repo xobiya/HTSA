@@ -37,6 +37,7 @@ PORT = 8501
 WEEK3_FIGURES_DIR = BASE_DIR / "reports" / "figures" / "week3"
 
 REPORT_CATALOG: Dict[str, Dict[str, Any]] = {
+    "week4_main": {"title": "Week 4 Detailed Report (ML)", "group": "Week 4 (ML)", "path": BASE_DIR / "reports" / "Week4_ML_Report.md"},
     "week4_impl": {"title": "Week 4 Implementation Report", "group": "Week 4 (ML)", "path": BASE_DIR / "ml" / "reports" / "week_4_implementation_report.md"},
     "week4_eval": {"title": "Model Evaluation & Comparison", "group": "Week 4 (ML)", "path": BASE_DIR / "ml" / "reports" / "model_evaluation.md"},
     "week4_algo": {"title": "Algorithm Selection & Justification", "group": "Week 4 (ML)", "path": BASE_DIR / "ml" / "reports" / "algorithm_selection.md"},
@@ -705,6 +706,7 @@ class Handler(BaseHTTPRequestHandler):
             # Fix relative image paths so figures render inside the unified Web App
             md_text = md_text.replace("](figures/week3/", "](/figures/eda/")
             md_text = md_text.replace("](reports/figures/week3/", "](/figures/eda/")
+            md_text = md_text.replace("](../ml/outputs/figures/", "](/figures/ml/")
             md_text = md_text.replace("](ml/outputs/figures/", "](/figures/ml/")
             html = markdown.markdown(md_text, extensions=["tables", "fenced_code", "sane_lists"])
             self._send_json(200, {"title": entry["title"], "html": html})
